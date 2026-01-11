@@ -1,8 +1,8 @@
 console.log("Running client test");
-const SimpleMathClient = require("./generated/client/typescript/build").default;
-console.log("imported client: ", SimpleMathClient);
+const SitpleMathClient = require("./generated/client/typescript/build").default;
+console.log("imported client: ", SitpleMathClient);
 
-const client = new SimpleMathClient({
+const client = new SitpleMathClient({
   transport: { type: "http", port: 4441, host: "localhost" }
 });
 

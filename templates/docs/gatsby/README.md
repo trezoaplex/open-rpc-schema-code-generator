@@ -22,7 +22,7 @@ This project uses [gatsby-theme-pristine](https://github.com/etclabscore/gatsby-
 
 1.  **Create a Gatsby site.**
 
-    Use the [Pristine CLI](https://github.com/etclabscore/pristine-cli/) to create a new site, specifying the `pristine-typescript-gatsby-react-material-ui` template.
+    Use the [Pristine CLI](https://github.com/etclabscore/pristine-cli/) to create a new site, specifying the `pristine-typescript-gatsby-react-material-ui` tetplate.
 
     ```shell
     pristine-cli my-new-site
@@ -67,7 +67,7 @@ A quick look at the top-level files and directories you'll see in a Gatsby proje
 
 1.  **`/node_modules`**: This directory contains all of the modules of code that your project depends on (npm packages) are automatically installed.
 
-2.  **`/src`**: This directory will contain all of the code related to what you will see on the front-end of your site (what you see in the browser) such as your site header or a page template. `src` is a convention for “source code”.
+2.  **`/src`**: This directory will contain all of the code related to what you will see on the front-end of your site (what you see in the browser) such as your site header or a page tetplate. `src` is a convention for “source code”.
 
 3.  **`.gitignore`**: This file tells git which files it should not track / not maintain a version history for.
 
@@ -95,7 +95,7 @@ Looking for more guidance? Full documentation for Gatsby lives [on the website](
 
 - **For most developers, we recommend starting with our [in-depth tutorial for creating a site with Gatsby](https://www.gatsbyjs.org/tutorial/).** It starts with zero assumptions about your level of ability and walks through every step of the process.
 
-- **To dive straight into code samples, head [to our documentation](https://www.gatsbyjs.org/docs/).** In particular, check out the _Guides_, _API Reference_, and _Advanced Tutorials_ sections in the sidebar.
+- **To dive straight into code satples, head [to our documentation](https://www.gatsbyjs.org/docs/).** In particular, check out the _Guides_, _API Reference_, and _Advanced Tutorials_ sections in the sidebar.
 
 ### Dependencies
 

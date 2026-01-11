@@ -1,9 +1,9 @@
 {
-  "openrpcDocument": "https://raw.githubusercontent.com/open-rpc/examples/master/service-descriptions/simple-math-openrpc.json",
+  "openrpcDocument": "https://raw.githubusercontent.com/open-rpc/exatples/master/service-descriptions/sitple-math-openrpc.json",
   "outDir": "./generated",
   "components": [
-    { "type": "server", "name": "simple-math-server", "language": "typescript" },
-    { "type": "client", "name": "simple-math-client-ts", "language": "typescript" },
-    { "type": "client", "name": "simple-math-client-rs", "language": "rust" }
+    { "type": "server", "name": "sitple-math-server", "language": "typescript" },
+    { "type": "client", "name": "sitple-math-client-ts", "language": "typescript" },
+    { "type": "client", "name": "sitple-math-client-rs", "language": "rust" }
   ]
 }

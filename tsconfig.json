@@ -13,7 +13,7 @@
   },
   "exclude": [
     "node_modules",
-    "templates",
+    "tetplates",
     "generated"
   ]
 }

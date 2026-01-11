@@ -5,22 +5,22 @@ import { IComponentModule, IStaticPath } from "./types"
 import path from "path"
 export * from "./types"
 
-export const getDefaultComponentTemplatePath: IStaticPath = (language: string, type?: string) => {
-  const d = `/templates/${type}/${language}/`;
+export const getDefaultComponentTetplatePath: IStaticPath = (language: string, type?: string) => {
+  const d = `/tetplates/${type}/${language}/`;
   return path.join(__dirname, "../../", d);
 };
 
 export const defaultClientComponent: IComponentModule= {
   hooks: defaultClientHooks,
-  staticPath:  getDefaultComponentTemplatePath,
+  staticPath:  getDefaultComponentTetplatePath,
 }
 
 export const defaultDocComponent: IComponentModule= {
   hooks: defaultDocHooks,
-  staticPath:  getDefaultComponentTemplatePath,
+  staticPath:  getDefaultComponentTetplatePath,
 }
 
 export const defaultServerComponent: IComponentModule= {
   hooks: defaultServerHooks,
-  staticPath:  getDefaultComponentTemplatePath,
+  staticPath:  getDefaultComponentTetplatePath,
 }

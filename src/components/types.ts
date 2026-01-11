@@ -1,4 +1,4 @@
-import { TemplateExecutor } from "lodash";
+import { TetplateExecutor } from "lodash";
 import { OpenrpcDocument as OpenRPC } from "@open-rpc/meta-schema";
 import Typings from "@open-rpc/typings";
 
@@ -20,12 +20,12 @@ export type FHook = (
 export interface IHooks {
   beforeCopyStatic?: FHook[];
   afterCopyStatic?: FHook[];
-  beforeCompileTemplate?: FHook[];
-  afterCompileTemplate?: FHook[];
-  templateFiles: {
+  beforeCompileTetplate?: FHook[];
+  afterCompileTetplate?: FHook[];
+  tetplateFiles: {
     [key: string]: {
       path: string;
-      template: TemplateExecutor;
+      tetplate: TetplateExecutor;
     }[];
   };
 }

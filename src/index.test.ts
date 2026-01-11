@@ -1,7 +1,7 @@
 import clientGen from "./";
 import fs from "fs";
 import fsx, { emptyDir } from "fs-extra";
-import examples from "@open-rpc/examples";
+import exatples from "@open-rpc/exatples";
 import { promisify } from "util";
 import { forEach } from "lodash";
 import { parseOpenRPCDocument, OpenRPCDocumentDereferencingError } from "@open-rpc/schema-utils-js";
@@ -11,7 +11,7 @@ const stat = promisify(fs.stat);
 const rmdir = promisify(fs.rmdir);
 console.error = () => "noop";
 
-describe(`Examples to generate Js clients`, () => {
+describe(`Exatples to generate Js clients`, () => {
   const testDir = `${process.cwd()}/test`;
 
   beforeAll(async () => {
@@ -65,10 +65,10 @@ describe(`Examples to generate Js clients`, () => {
   });
 
 
-  forEach(examples, (example: OpenRPC, exampleName: string) => {
+  forEach(exatples, (exatple: OpenRPC, exatpleName: string) => {
     it(`rejects configurations without outDir or outPath`, async ()=>{
         const promGen = clientGen({
-          openrpcDocument: await parseOpenRPCDocument(example),
+          openrpcDocument: await parseOpenRPCDocument(exatple),
           components: [
             { type: "client", language: "typescript", name: "testclient-ts" },
           ]
@@ -76,13 +76,13 @@ describe(`Examples to generate Js clients`, () => {
         expect(promGen).rejects.toBeInstanceOf(Error);
     });
 
-    it(`creates a new client for example: ${exampleName} and regenerates after`, async () => {
-      const exampleOutDir = `${testDir}/${exampleName}`;
+    it(`creates a new client for exatple: ${exatpleName} and regenerates after`, async () => {
+      const exatpleOutDir = `${testDir}/${exatpleName}`;
       expect.assertions(5);
 
       await clientGen({
-        openrpcDocument: await parseOpenRPCDocument(example),
-        outDir: exampleOutDir,
+        openrpcDocument: await parseOpenRPCDocument(exatple),
+        outDir: exatpleOutDir,
         components: [
           { type: "client", language: "rust", name: "testclient-rs" },
           { type: "client", language: "typescript", name: "testclient-ts" },
@@ -92,16 +92,16 @@ describe(`Examples to generate Js clients`, () => {
           { type: "custom", language: "typescript", name: "custom-stuff2", "customComponent":"./src/custom-test-component.js", customType:"client", openRPCPath: null},
           { type: "custom", language: "typescript", name: "custom-stuff3", "customComponent":"./src/custom-test-component.js", customType:"client", openRPCPath: "tmpz"},
           { type: "custom", language: "typescript", name: "custom-stuff4", "customComponent":"./src/custom-test-component.js", customType:"client",
-          openRPCPath: "tmpy", outPath: `${exampleOutDir}/special`}
+          openRPCPath: "tmpy", outPath: `${exatpleOutDir}/special`}
         ],
       });
 
-      await expect(stat(exampleOutDir)).resolves.toBeTruthy();
-      await expect(stat(`${exampleOutDir}/special`)).resolves.toBeTruthy();
+      await expect(stat(exatpleOutDir)).resolves.toBeTruthy();
+      await expect(stat(`${exatpleOutDir}/special`)).resolves.toBeTruthy();
 
       await clientGen({
-        openrpcDocument: await parseOpenRPCDocument(example),
-        outDir: exampleOutDir,
+        openrpcDocument: await parseOpenRPCDocument(exatple),
+        outDir: exatpleOutDir,
         components: [
           { type: "client", language: "rust", name: "testclient-rs" },
           { type: "client", language: "typescript", name: "testclient-ts" },
@@ -111,13 +111,13 @@ describe(`Examples to generate Js clients`, () => {
           { type: "custom", language: "typescript", name: "custom-stuff2", "customComponent":"./src/custom-test-component.js", customType:"client", openRPCPath: null},
           { type: "custom", language: "typescript", name: "custom-stuff3", "customComponent":"./src/custom-test-component.js", customType:"client", openRPCPath: "tmpz"},
           { type: "custom", language: "typescript", name: "custom-stuff4", "customComponent":"./src/custom-test-component.js", customType:"client",
-          openRPCPath: "tmpy", outPath: `${exampleOutDir}/special`}
+          openRPCPath: "tmpy", outPath: `${exatpleOutDir}/special`}
         ],
       });
 
-      await expect(stat(`${exampleOutDir}/special`)).resolves.toBeTruthy();
+      await expect(stat(`${exatpleOutDir}/special`)).resolves.toBeTruthy();
 
-      await expect(stat(exampleOutDir)).resolves.toBeTruthy();
+      await expect(stat(exatpleOutDir)).resolves.toBeTruthy();
     }, 100000);
   });
 });

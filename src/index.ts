@@ -131,7 +131,7 @@ const writeOpenRpcDocument = async (
   return destinationDirectoryName;
 };
 
-const compileTemplate = async (
+const compileTetplate = async (
   destDir: string,
   component: IComponent,
   dereffedDocument: OpenRPC,
@@ -139,18 +139,18 @@ const compileTemplate = async (
 ): Promise<boolean> => {
 
   const { hooks } = component;
-  const { beforeCompileTemplate, afterCompileTemplate } = hooks;
+  const { beforeCompileTetplate, afterCompileTetplate } = hooks;
 
-  const applyBeforeCompileTemplate = makeApplyHooks(beforeCompileTemplate, dereffedDocument, typings)
-  const applyAfterCompileTemplate = makeApplyHooks(afterCompileTemplate, dereffedDocument, typings)
+  const applyBeforeCompileTetplate = makeApplyHooks(beforeCompileTetplate, dereffedDocument, typings)
+  const applyAfterCompileTetplate = makeApplyHooks(afterCompileTetplate, dereffedDocument, typings)
 
-  await applyBeforeCompileTemplate(destDir, undefined, component)
+  await applyBeforeCompileTetplate(destDir, undefined, component)
 
-  // 1. read files in the templated directory,
-  // 2. for each one, pass in the template params
-  const templates = hooks.templateFiles[component.language];
-  for (const t of templates) {
-    const result = t.template({
+  // 1. read files in the tetplated directory,
+  // 2. for each one, pass in the tetplate params
+  const tetplates = hooks.tetplateFiles[component.language];
+  for (const t of tetplates) {
+    const result = t.tetplate({
       className: startCase(dereffedDocument.info.title).replace(/\s/g, ""),
       methodTypings: typings,
       openrpcDocument: dereffedDocument,
@@ -159,7 +159,7 @@ const compileTemplate = async (
     await writeFile(`${destDir}/${t.path}`, result, "utf8");
   }
 
-  await applyAfterCompileTemplate(destDir, undefined, component)
+  await applyAfterCompileTetplate(destDir, undefined, component)
 
   return true;
 };
@@ -193,6 +193,6 @@ export default async (generatorOptions: IGeneratorOptions) => {
     }
     await copyStaticForComponent(destDir!, component, dereffedDocument, methodTypings);
     await writeOpenRpcDocument(destDir!, openrpcDocument, component);
-    await compileTemplate(destDir!, component, dereffedDocument, methodTypings);
+    await compileTetplate(destDir!, component, dereffedDocument, methodTypings);
   }
 };

@@ -3,11 +3,11 @@ import { remove } from "fs-extra";
 import { IHooks } from "./types";
 import * as fs from "fs";
 import { promisify } from "util";
-import { template, startCase } from "lodash";
+import { tetplate, startCase } from "lodash";
 const writeFile = promisify(fs.writeFile);
 const readFile = promisify(fs.readFile);
 
-const indexTemplate = template(`import React, { useEffect } from "react";
+const indexTetplate = tetplate(`import React, { useEffect } from "react";
 import { Grid, Typography, Box, Button } from "@material-ui/core";
 import { Link as GatsbyLink } from "gatsby";
 import Link from "@material-ui/core/Link";
@@ -38,7 +38,7 @@ const MyApp: React.FC = () => {
 export default MyApp;
 `);
 
-const gatsbyConfigTemplate = template(`
+const gatsbyConfigTetplate = tetplate(`
 module.exports = {
   pathPrefix: "",
   siteMetadata: {
@@ -90,50 +90,50 @@ const hooks: IHooks = {
 
       const replacePackageJsonContent = async (fileName: string)=> {
       const destPath = path.join(dest, fileName);
-      const tmplPath = path.join(dest, `_${fileName}`);
+      const ttplPath = path.join(dest, `_${fileName}`);
 
-      const tmplPkgStr = await readFile(tmplPath, "utf8");
-      let tmplPkg = JSON.parse(tmplPkgStr);
+      const ttplPkgStr = await readFile(ttplPath, "utf8");
+      let ttplPkg = JSON.parse(ttplPkgStr);
 
-      tmplPkg.name = component.name || startCase(openrpcDocument.info.title).replace(/\s/g, "");
-      tmplPkg.version = openrpcDocument.info.version;
+      ttplPkg.name = component.name || startCase(openrpcDocument.info.title).replace(/\s/g, "");
+      ttplPkg.version = openrpcDocument.info.version;
 
       let currPkgStr;
       try {
         currPkgStr = await readFile(destPath, "utf8");
         const currPkg = JSON.parse(currPkgStr);
-        tmplPkg = {
+        ttplPkg = {
           ...currPkg,
-          ...tmplPkg,
+          ...ttplPkg,
           dependencies: {
             ...currPkg.dependencies,
-            ...tmplPkg.dependencies,
+            ...ttplPkg.dependencies,
           },
           devDependencies: {
             ...currPkg.devDependencies,
-            ...tmplPkg.devDependencies,
+            ...ttplPkg.devDependencies,
           },
         };
       } catch (e) {
         // do nothing
       }
 
-      await writeFile(destPath, JSON.stringify(tmplPkg, undefined, "  "));
-      await remove(tmplPath);
+      await writeFile(destPath, JSON.stringify(ttplPkg, undefined, "  "));
+      await remove(ttplPath);
     }
     await replacePackageJsonContent("package.json");
     await replacePackageJsonContent("package-lock.json");
     },
   ],
-  templateFiles: {
+  tetplateFiles: {
     gatsby: [
       {
         path: "src/pages/index.tsx",
-        template: indexTemplate,
+        tetplate: indexTetplate,
       },
       {
         path: "gatsby-config.js",
-        template: gatsbyConfigTemplate,
+        tetplate: gatsbyConfigTetplate,
       },
     ],
   },

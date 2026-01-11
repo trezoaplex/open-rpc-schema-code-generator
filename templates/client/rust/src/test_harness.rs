@@ -11,7 +11,7 @@ pub struct MockTransport {
     pub result: Value,
 }
 
-impl MockTransport {
+itpl MockTransport {
     fn validate(&self, json_data: Vec<u8>) -> Result<Vec<u8>, Error> {
         #[derive(Deserialize, Debug)]
         struct RequestObject {
@@ -51,7 +51,7 @@ impl MockTransport {
     }
 }
 
-impl Transport for MockTransport {
+itpl Transport for MockTransport {
     type Future = Box<Future<Item = Vec<u8>, Error = Self::Error> + Send>;
     type Error = Compat<Error>;
 

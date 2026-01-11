@@ -1,5 +1,5 @@
 [package]
-name = "template-client"
+name = "tetplate-client"
 description = "JSON-RPC Client"
 license = "Apache-2.0"
 version = "1.0.0"
