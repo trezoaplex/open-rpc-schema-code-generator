@@ -8,11 +8,11 @@
   Pristine Gatsby Starter
 </h1>
 
-Kick off your project with this default boilerplate. This starter ships with the main Gatsby configuration files you might need to get up and running blazing fast with the blazing fast app generator for React.
+Kick off your trezoa with this default boilerplate. This starter ships with the main Gatsby configuration files you might need to get up and running blazing fast with the blazing fast app generator for React.
 
 _Have another more specific idea? You may want to check out our vibrant collection of [official and community-created starters](https://www.gatsbyjs.org/docs/gatsby-starters/)._
 
-This project uses [gatsby-theme-pristine](https://github.com/etclabscore/gatsby-theme-pristine) to provide `menuLinks`, `footerLinks` and `mdx` with `dot`, `mermaid` and `ascii` graphing support.
+This trezoa uses [gatsby-theme-pristine](https://github.com/etclabscore/gatsby-theme-pristine) to provide `menuLinks`, `footerLinks` and `mdx` with `dot`, `mermaid` and `ascii` graphing support.
 
 
 ![image](https://user-images.githubusercontent.com/364566/72746453-ffa61980-3b66-11ea-947b-64bb7ffaeffc.png)
@@ -49,7 +49,7 @@ This project uses [gatsby-theme-pristine](https://github.com/etclabscore/gatsby-
 
 ## 🧐 What's inside?
 
-A quick look at the top-level files and directories you'll see in a Gatsby project.
+A quick look at the top-level files and directories you'll see in a Gatsby trezoa.
 
     .
     ├── node_modules
@@ -65,7 +65,7 @@ A quick look at the top-level files and directories you'll see in a Gatsby proje
     ├── package.json
     └── README.md
 
-1.  **`/node_modules`**: This directory contains all of the modules of code that your project depends on (npm packages) are automatically installed.
+1.  **`/node_modules`**: This directory contains all of the modules of code that your trezoa depends on (npm packages) are automatically installed.
 
 2.  **`/src`**: This directory will contain all of the code related to what you will see on the front-end of your site (what you see in the browser) such as your site header or a page tetplate. `src` is a convention for “source code”.
 
@@ -83,11 +83,11 @@ A quick look at the top-level files and directories you'll see in a Gatsby proje
 
 9.  **`LICENSE`**: Gatsby is licensed under the MIT license.
 
-10. **`package-lock.json`** (See `package.json` below, first). This is an automatically generated file based on the exact versions of your npm dependencies that were installed for your project. **(You won’t change this file directly).**
+10. **`package-lock.json`** (See `package.json` below, first). This is an automatically generated file based on the exact versions of your npm dependencies that were installed for your trezoa. **(You won’t change this file directly).**
 
-11. **`package.json`**: A manifest file for Node.js projects, which includes things like metadata (the project’s name, author, etc). This manifest is how npm knows which packages to install for your project.
+11. **`package.json`**: A manifest file for Node.js projects, which includes things like metadata (the trezoa’s name, author, etc). This manifest is how npm knows which packages to install for your trezoa.
 
-12. **`README.md`**: A text file containing useful reference information about your project.
+12. **`README.md`**: A text file containing useful reference information about your trezoa.
 
 ## 🎓 Learning Gatsby
 
